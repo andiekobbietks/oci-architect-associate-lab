@@ -1,3 +1,6 @@
+> [!CAUTION]
+> This cost model is educational only. The repository contains billable resources and is **not approved for deployment** in the PAYG tenancy under the £0.00 actual-spend requirement. Do not run `terraform apply` or `terraform destroy`. See [ZERO_SPEND_NOTICE.md](../ZERO_SPEND_NOTICE.md).
+
 # Costs
 
 This repository can create billable resources. The figures below are a cost *model

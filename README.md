@@ -1,3 +1,6 @@
+> [!CAUTION]
+> **PAYG zero-spend hold:** This is an educational OCI architecture lab, not a zero-cost deployment template. Its Terraform configuration includes potentially billable resources, including E4 Flex compute, Object Storage, Block Volume, File Storage and an instance pool. Do not run `terraform apply` or `terraform destroy` in the PAYG tenancy while the £0.00 actual-spend requirement is in force. No live resources are needed to study this repository. See [ZERO_SPEND_NOTICE.md](ZERO_SPEND_NOTICE.md).
+
 # oci-architect-associate-lab
 
 Infrastructure-as-code for the Oracle Cloud Infrastructure (OCI) Architect Associate
