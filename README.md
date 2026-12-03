@@ -1,3 +1,6 @@
+> [!CAUTION]
+> **PAYG zero-spend hold:** This is an educational OCI architecture lab, not a zero-cost deployment template. Its default Terraform configuration includes potentially billable resources (E4 Flex compute, Object Storage, Block Volume, File Storage, and an instance pool). Do not run `terraform apply` in the PAYG tenancy under the £0.00 actual-spend requirement. No live resources are required to study this repository. See [ZERO_SPEND_NOTICE.md](ZERO_SPEND_NOTICE.md).
+
 # oci-architect-associate-lab
 
 Infrastructure-as-code for the Oracle Cloud Infrastructure (OCI) Architect Associate
@@ -26,42 +29,35 @@ blueprint is expected to match; confirm against the Exam Topics module in Oracle
 ├── README.md
 ├── CHANGELOG.md
 ├── .gitignore
-├── versions.tf                 # terraform + provider pins
-├── providers.tf                # OCI provider / authentication
-├── main.tf                     # wires the four modules together
-├── variables.tf                # tenancy, region, project prefix
-├── outputs.tf                  # VCN, subnet, bucket, instance OCIDs
-├── terraform.tfvars.example    # placeholders — copy to terraform.tfvars
+├── versions.tf
+├── providers.tf
+├── main.tf
+├── variables.tf
+├── outputs.tf
+├── terraform.tfvars.example
 ├── modules/
 │   ├── networking/
 │   ├── storage/
 │   ├── compute/
 │   └── iam/
 ├── docs/
-│   ├── architecture.md         # design decisions and trade-offs
-│   ├── azure-oci-mapping.md    # Azure -> OCI concept mapping
-│   └── costs.md                # rough cost model and cost-control notes
+│   ├── architecture.md
+│   ├── azure-oci-mapping.md
+│   └── costs.md
 ├── diagrams/
-│   └── architecture.py         # diagrams-as-code (Python `diagrams`)
 └── .github/workflows/
-    └── terraform.yml           # fmt, validate, tflint, checkov
+    └── terraform.yml
 ```
 
 ## Design decisions
 
 Recorded in full in `docs/architecture.md`. In short:
 
-- **Hand-written resources, not wrapper modules.** A portfolio repo should show that the
-  author understands the primitive resources. Oracle's `oracle-terraform-modules/*` are
-  excellent for production but hide the teaching material.
-- **One compartment per module scope.** Compartment boundaries are the OCI permission
-  boundary, so they are modelled explicitly rather than implied.
-- **Dynamic groups and policies are least-privilege.** No `manage all-resources in tenancy`.
-- **Availability domains are discovered, not hard-coded.** AD names differ by tenancy and
-  region; the configuration reads them via `oci_identity_availability_domains`.
-- **Networking uses NSGs in addition to security lists.** Security lists are the older
-  VCN-wide control; NSGs are per-VNIC and are what the exam expects an architect to
-  reason about.
+- Hand-written resources expose the primitive OCI resources for learning.
+- One compartment per module scope.
+- Dynamic groups and policies are least-privilege.
+- Availability domains are discovered, not hard-coded.
+- Networking uses NSGs in addition to security lists.
 
 ## Requirements
 
@@ -76,29 +72,27 @@ Recorded in full in `docs/architecture.md`. In short:
 The provider reads standard OCI API-key credentials. Either:
 
 - populate `~/.oci/config` and leave the credential variables empty, or
-- supply `tenancy_ocid`, `user_ocid`, `fingerprint` and `private_key_path` via
-  `terraform.tfvars` (never committed).
+- supply tenancy credentials via `terraform.tfvars` (never committed).
 
-**Never commit API keys or state.** `.gitignore` excludes `*.tfstate`, `.terraform/`,
-real `*.tfvars` and OCI key files. See `docs/architecture.md` for the reasoning.
+**Never commit API keys or state.** See `docs/architecture.md`.
 
 ## Usage
 
+The following commands are suitable for local static inspection only:
+
 ```bash
-cp terraform.tfvars.example terraform.tfvars   # then fill in your tenancy details
-terraform init
 terraform fmt -recursive
+terraform init -backend=false
 terraform validate
 terraform plan
 ```
 
-`terraform apply` creates billable resources. Review `docs/costs.md` first, and
-`terraform destroy` when finished.
+A plan is not a billing guarantee. Do not run `terraform apply` or `terraform destroy` in the PAYG tenancy while the £0.00 requirement is in force. The configuration intentionally demonstrates potentially billable resources.
 
 ## Status
 
 Shell only. Resources are written and validated; nothing has been applied to a live
-tenancy yet. See `CHANGELOG.md` for what exists at each version.
+tenancy. This repository is not approved for deployment under the zero-spend policy.
 
 ## Licence
 
